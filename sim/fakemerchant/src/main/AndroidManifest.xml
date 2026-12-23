@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+    <queries>
+        <package android:name="com.sunmi.printerservice.sim" />
+    </queries>
+
+    <application android:label="@string/app_name">
+        <activity
+            android:name="id.sim.fakemerchant.FakeActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <!-- Layanan "print" tiruan: dipakai flavor printer untuk menguji deteksi paket printer Sunmi -->
+        <service
+            android:name="id.sim.fakemerchant.FakePrintService"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="sim.sunmi.PRINT" />
+            </intent-filter>
+        </service>
+        <activity
+            android:name="id.sim.fakemerchant.PrintTestActivity"
+            android:exported="true"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+    </application>
+</manifest>
